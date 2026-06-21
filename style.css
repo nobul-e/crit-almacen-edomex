@@ -1,0 +1,78 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #1a1a2e; min-height: 100vh; }
+
+.header { background: #1565C0; color: white; padding: 16px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.header-logo { width: 36px; height: 36px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #1565C0; font-size: 14px; }
+.header h1 { font-size: 18px; font-weight: 600; }
+.header p { font-size: 12px; opacity: 0.85; }
+
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; border-top: 1px solid #e0e0e0; z-index: 100; }
+.nav-btn { flex: 1; padding: 10px 4px; border: none; background: none; cursor: pointer; font-size: 11px; color: #888; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: color 0.2s; }
+.nav-btn.active { color: #1565C0; font-weight: 600; }
+.nav-btn svg { width: 22px; height: 22px; }
+
+.screen { display: none; padding: 16px; padding-bottom: 80px; max-width: 480px; margin: 0 auto; }
+.screen.active { display: block; }
+
+.card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.stat-card { background: white; border-radius: 12px; padding: 14px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.stat-card .num { font-size: 28px; font-weight: 700; color: #1565C0; }
+.stat-card .lbl { font-size: 12px; color: #666; margin-top: 2px; }
+
+.search-bar { position: relative; margin-bottom: 14px; }
+.search-bar input { width: 100%; padding: 11px 16px 11px 40px; border: 1px solid #ddd; border-radius: 10px; font-size: 14px; background: white; outline: none; }
+.search-bar input:focus { border-color: #1565C0; }
+.search-bar .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+
+.producto-card { background: white; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 12px; }
+.prod-icon { width: 44px; height: 44px; border-radius: 10px; background: #E3F2FD; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.prod-info { flex: 1; min-width: 0; }
+.prod-name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prod-cat { font-size: 12px; color: #888; margin-top: 2px; }
+.prod-qty { text-align: right; flex-shrink: 0; }
+.prod-qty .qty-num { font-size: 20px; font-weight: 700; color: #1565C0; }
+.prod-qty .qty-lbl { font-size: 11px; color: #999; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-top: 4px; }
+.badge.ok { background: #E8F5E9; color: #2E7D32; }
+.badge.low { background: #FFF3E0; color: #E65100; }
+.badge.out { background: #FFEBEE; color: #C62828; }
+.prod-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.icon-btn { width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.icon-btn.edit { background: #E3F2FD; color: #1565C0; }
+.icon-btn.del { background: #FFEBEE; color: #C62828; }
+
+.form-title { font-size: 17px; font-weight: 700; margin-bottom: 16px; color: #1a1a2e; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 5px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 14px; outline: none; font-family: inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #1565C0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-primary { width: 100%; padding: 13px; background: #1565C0; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+.btn-primary:active { background: #0D47A1; }
+.btn-secondary { width: 100%; padding: 13px; background: #f0f4f8; color: #555; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: #323232; color: white; padding: 10px 20px; border-radius: 24px; font-size: 13px; opacity: 0; transition: all 0.3s; z-index: 200; white-space: nowrap; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 150; align-items: flex-end; justify-content: center; }
+.modal-bg.open { display: flex; }
+.modal { background: white; border-radius: 20px 20px 0 0; padding: 20px; width: 100%; max-width: 480px; }
+.modal h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+
+.empty { text-align: center; padding: 48px 20px; color: #999; }
+.empty svg { width: 56px; height: 56px; margin: 0 auto 12px; display: block; opacity: 0.4; }
+.loading { text-align: center; padding: 32px; color: #999; font-size: 14px; }
+
+.chips { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; }
+.chip { padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd; background: white; font-size: 13px; cursor: pointer; white-space: nowrap; color: #555; }
+.chip.active { background: #1565C0; color: white; border-color: #1565C0; }
+
+.hist-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.hist-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.hist-dot.add { background: #2E7D32; }
+.hist-dot.edit { background: #1565C0; }
+.hist-dot.del { background: #C62828; }
+.hist-text { font-size: 13px; color: #444; }
+.hist-time { font-size: 11px; color: #999; margin-top: 2px; }
